@@ -13,8 +13,23 @@ Scottish and English wind areas. Deep learning sequence models are compared with
 Who would use it: wind farm operators and traders (curtailment changes their revenue and bidding), energy suppliers
 and flexibility providers (battery storage earns money soaking up curtailed wind), and network planners.
 
-> **Status: in progress.** Part 1 (data collection and the half-hourly dataset) is here.
+> **Status: in progress.** Part 1 (data collection, the half-hourly dataset and data analysis) is here.
 > Part 2 (models) and part 3 (dashboard and write-up) follow.
+
+![Monthly curtailment](outputs/figures/monthly_curtailment.png)
+
+## First findings (part 1)
+
+* **Curtailment has nearly tripled:** 3.9 TWh in 2022, 10.2 TWh in 2025 and 11.8 TWh in the first 11 months of 2026.
+  Two-thirds of half hours in 2026 had some wind turned down.
+* **It is a Scottish problem.** The most curtailed farms in 2025 were Seagreen (2.9 TWh), Moray East (1.8), Moray
+  West (1.4) and Viking (1.1), all in Scotland. The totals match published analyses of the same market data.
+* **Wind drives it, and where the wind blows matters.** Above a GB wind forecast of 15 GW almost every half hour is
+  curtailed; Scottish wind is more closely related to curtailment than the GB total. Curtailment is highest overnight,
+  when demand is low.
+* **The target is zero-inflated and heavy-tailed** (45% of half hours have none; the largest exceed 4,000 MWh).
+
+Details: [data notebook](notebooks/01_data.ipynb) and [data card](docs/data_card.md).
 
 ## Data
 
@@ -32,6 +47,19 @@ Period: January 2022 to November 2026, half-hourly.
 
 ```bash
 pip install -r requirements.txt
-python scripts/collect.py        # about 30-45 minutes, resumable
+python scripts/collect.py                   # about 30-45 minutes, resumable
+PYTHONPATH=src python -m curtail.dataset    # half-hourly modelling table
+python scripts/build_notebooks.py
 pytest -q
+```
+
+## Repository
+
+```
+src/curtail/     collect (Elexon, Open-Meteo), dataset (half-hourly table, features, splits)
+scripts/         collect.py entry point, notebook builder
+notebooks/       01 data
+docs/            data card
+outputs/         tables and figures
+tests/           unit tests
 ```

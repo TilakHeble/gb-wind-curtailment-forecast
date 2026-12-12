@@ -6,3 +6,5 @@ __pycache__/
 .DS_Store
 # raw downloads are rebuilt by scripts/collect.py
 data/raw/
+# processed tables are rebuilt by python -m curtail.dataset
+data/processed/
