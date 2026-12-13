@@ -1,0 +1,5 @@
+inputs,period,raw 10-90% band coverage,conformal coverage,mean width (MWh),widened by (MWh)
+strict,valid,0.612,0.8,840.423,70.579
+strict,test,0.561,0.754,958.865,70.579
+weather,valid,0.59,0.8,505.032,91.701
+weather,test,0.485,0.728,523.8,91.701

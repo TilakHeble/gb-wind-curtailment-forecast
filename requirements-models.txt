@@ -1,0 +1,4 @@
+# model training (part 2): gradient-boosted trees and deep learning
+-r requirements.txt
+lightgbm>=4.3
+torch>=2.3

@@ -1,0 +1,12 @@
+{
+ "lgb_strict": {
+  "objective": "l1",
+  "trees": 276,
+  "valid_mae": 352.0350120710405
+ },
+ "lgb_weather": {
+  "objective": "l2",
+  "trees": 320,
+  "valid_mae": 208.27374663262972
+ }
+}

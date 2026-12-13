@@ -1,0 +1,12 @@
+inputs,name,mae_mwh,rmse_mwh,r2,daily_wape,heavy_auc,skill_vs_persistence,bias_mwh
+benchmark,Wind-forecast curve,455.77,686.91,0.365,0.558,0.888,0.412,-264.629
+benchmark,"Wind-forecast curve, rescaled to recent level",633.549,927.491,-0.158,0.809,0.862,0.182,337.46
+benchmark,Persistence (2 days earlier),774.489,1100.57,-0.631,0.931,0.596,0.0,-4.04
+strict day-ahead,Transformer,388.776,584.588,0.54,0.458,0.897,0.498,-74.132
+strict day-ahead,LSTM,389.933,592.501,0.527,0.461,0.898,0.497,-114.111
+strict day-ahead,MLP,400.615,615.024,0.491,0.478,0.896,0.483,-101.097
+strict day-ahead,LightGBM,421.383,613.539,0.493,0.505,0.883,0.456,-125.235
+weather (upper bound),Transformer,211.89,346.406,0.838,0.228,0.977,0.726,-71.348
+weather (upper bound),LSTM,217.986,360.619,0.825,0.239,0.977,0.719,-99.033
+weather (upper bound),MLP,235.054,391.859,0.793,0.274,0.976,0.697,-150.707
+weather (upper bound),LightGBM,249.055,398.628,0.786,0.284,0.976,0.678,-141.874
