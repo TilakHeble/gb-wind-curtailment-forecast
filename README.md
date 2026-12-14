@@ -13,11 +13,12 @@ Scottish and English wind areas. Deep learning sequence models are compared with
 Who would use it: wind farm operators and traders (curtailment changes their revenue and bidding), energy suppliers
 and flexibility providers (battery storage earns money soaking up curtailed wind), and network planners.
 
-> **Status: in progress.** Part 1 (data) and part 2 (models) are here. Part 3 (dashboard and write-up) follows.
+**[Executive summary](docs/executive_summary.md)** · [data card](docs/data_card.md) · [model card](docs/model_card.md) ·
+dashboard: `streamlit run app/streamlit_app.py`
 
 ![Monthly curtailment](outputs/figures/monthly_curtailment.png)
 
-## First findings (part 1)
+## Data findings
 
 * **Curtailment has nearly tripled:** 3.9 TWh in 2022, 10.2 TWh in 2025 and 11.8 TWh in the first 11 months of 2026.
   Two-thirds of half hours in 2026 had some wind turned down.
@@ -30,7 +31,7 @@ and flexibility providers (battery storage earns money soaking up curtailed wind
 
 Details: [data notebook](notebooks/01_data.ipynb) and [data card](docs/data_card.md).
 
-## Models (part 2)
+## Models
 
 Forecast on day D-1 for all 48 half hours of day D. Trained on 2022-2024, tuned on January-June 2025, scored once on
 July 2025 to November 2026 (mean curtailment 700 MWh per half hour).
@@ -60,6 +61,21 @@ July 2025 to November 2026 (mean curtailment 700 MWh per half hour).
 
 Details: [models notebook](notebooks/02_models.ipynb).
 
+## Dashboard
+
+`streamlit run app/streamlit_app.py`
+
+* **Forecast explorer:** any day from January 2025 to November 2026, actual curtailment against the LightGBM, LSTM and
+  Transformer forecasts (strict or with weather) and the calibrated 80% range.
+* **Trends and wind farms:** monthly curtailment since 2022, the most curtailed farms in 2025, and when in the day and
+  year it happens.
+* **What drives it:** curtailment against the GB wind forecast, and Scottish against English wind.
+* **What if?** a live run of the day-ahead LightGBM model for a hypothetical day (wind, demand, date).
+* **Model performance:** the benchmark, calibrated ranges and what the tree model relies on.
+
+The app reads small precomputed tables and runs only the LightGBM model live (no PyTorch), so it runs on a free
+server.
+
 ## Data
 
 Free, no API key:
@@ -81,6 +97,8 @@ PYTHONPATH=src python -m curtail.dataset    # half-hourly modelling table
 pip install -r requirements-models.txt
 PYTHONPATH=src python -m curtail.modeling   # benchmarks and LightGBM (about 1 minute)
 PYTHONPATH=src python -m curtail.deep       # MLP, LSTM, Transformer x 2 input sets x 3 seeds (about 10 minutes on CPU)
+PYTHONPATH=src python -m curtail.app_data   # dashboard tables
+streamlit run app/streamlit_app.py
 python scripts/build_notebooks.py
 pytest -q
 ```
@@ -89,10 +107,12 @@ pytest -q
 
 ```
 src/curtail/     collect (Elexon, Open-Meteo), dataset (half-hourly table, features, splits),
-                 modeling (benchmarks, LightGBM, metrics, intervals), deep (MLP, LSTM, Transformer)
+                 modeling (benchmarks, LightGBM, metrics, intervals), deep (MLP, LSTM, Transformer),
+                 app_data (dashboard tables)
+app/             Streamlit dashboard and its precomputed data
 scripts/         collect.py entry point, notebook builder
 notebooks/       01 data, 02 models
-docs/            data card
+docs/            executive summary, data card, model card
 outputs/         tables, figures and trained models
 tests/           unit tests
 ```
