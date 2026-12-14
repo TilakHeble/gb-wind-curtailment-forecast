@@ -1,6 +1,7 @@
 # How much wind will Britain pay to switch off tomorrow?
 
-*Executive summary. Details in the [data card](data_card.md), [model card](model_card.md) and the two notebooks.*
+*Executive summary. [Live dashboard](https://gb-wind-curtailment-forecast.streamlit.app/). Details in the
+[data card](data_card.md), [model card](model_card.md) and the two notebooks.*
 
 ## The question
 

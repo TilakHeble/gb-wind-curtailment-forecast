@@ -13,8 +13,8 @@ Scottish and English wind areas. Deep learning sequence models are compared with
 Who would use it: wind farm operators and traders (curtailment changes their revenue and bidding), energy suppliers
 and flexibility providers (battery storage earns money soaking up curtailed wind), and network planners.
 
-**[Executive summary](docs/executive_summary.md)** · [data card](docs/data_card.md) · [model card](docs/model_card.md) ·
-dashboard: `streamlit run app/streamlit_app.py`
+**[Live dashboard](https://gb-wind-curtailment-forecast.streamlit.app/)** ·
+[executive summary](docs/executive_summary.md) · [data card](docs/data_card.md) · [model card](docs/model_card.md)
 
 ![Monthly curtailment](outputs/figures/monthly_curtailment.png)
 
@@ -63,7 +63,8 @@ Details: [models notebook](notebooks/02_models.ipynb).
 
 ## Dashboard
 
-`streamlit run app/streamlit_app.py`
+**Live: [gb-wind-curtailment-forecast.streamlit.app](https://gb-wind-curtailment-forecast.streamlit.app/)**
+(or locally: `streamlit run app/streamlit_app.py`)
 
 * **Forecast explorer:** any day from January 2025 to November 2026, actual curtailment against the LightGBM, LSTM and
   Transformer forecasts (strict or with weather) and the calibrated 80% range.
