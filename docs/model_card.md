@@ -7,7 +7,7 @@
 | **Operational alternative** | LightGBM (strict inputs, L1 loss, early stopping on H1 2025); used live in the dashboard and for 10th/90th percentile ranges |
 | **Inputs (strict)** | GB wind forecast (earliest, ~54 h ahead), wind share of demand, national and transmission demand forecasts, calendar, curtailment two days earlier, 28-day recent level |
 | **Inputs (weather)** | strict + Open-Meteo 100 m wind at 12 areas, Scottish and English power-curve output, gusts, direction, temperature |
-| **Training data** | January 2022 to December 2024 (about 1,070 days); validation January to June 2025 |
+| **Training data** | January 2022 to December 2024 (about 1,090 days); validation January to June 2025 |
 | **Not for** | Settlement, billing or any decision that needs actual bid volumes; forecasting curtailment of a single wind farm |
 
 ## Performance (test: July 2025 to November 2026, 24,864 half hours, mean 700 MWh)
